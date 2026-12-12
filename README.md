@@ -4,10 +4,10 @@ Keeper Studio is a Linux desktop database workspace for SQLite, PostgreSQL, MySQ
 
 ## Ubuntu installation
 
-Download or build `dist/keeper-studio_1.4.0_amd64.deb`, then run:
+Download or build `dist/keeper-studio_1.5.0_amd64.deb`, then run:
 
 ```sh
-sudo apt install ./dist/keeper-studio_1.4.0_amd64.deb
+sudo apt install ./dist/keeper-studio_1.5.0_amd64.deb
 ```
 
 Open Keeper Studio from Applications or run `keeper-studio /path/to/database.sqlite`. The installer registers a desktop entry and an AppArmor profile for the Electron sandbox.
@@ -28,7 +28,7 @@ npm run dist:deb
 
 The Electron smoke test requires an active desktop display. The builder downloads the Electron runtime and Debian packaging tools on the first build.
 
-Run the remote integration suite after building with `KEEPER_TEST_POSTGRES`, `KEEPER_TEST_MYSQL`, `KEEPER_TEST_MONGO`, or `KEEPER_TEST_REDIS` set to URLs for disposable test databases. The PostgreSQL URL is also used by the loopback SSH test. The MongoDB and Redis variables also enable their desktop tests.
+Run the remote integration suite after building with `KEEPER_TEST_POSTGRES`, `KEEPER_TEST_MYSQL`, `KEEPER_TEST_MONGO`, or `KEEPER_TEST_REDIS` set to URLs for disposable test databases. The PostgreSQL URL is also used by the loopback SSH test. Set `KEEPER_TEST_MYSQL_ADMIN` for disposable MySQL account and backup/restore tests. The MySQL administrator, MongoDB, and Redis URLs also enable their desktop tests.
 
 ```sh
 npm run test:integration
@@ -39,6 +39,13 @@ npm run test:integration
 The connection manager accepts URLs and saved profiles. Remote connections can use TLS. PostgreSQL, MySQL/MariaDB, and Redis also support SSH forwarding. Use the SHA256 fingerprint from a trusted copy of the SSH server's host key. Keeper Studio stores credentials with Electron safeStorage when the system keyring is available. On systems without a keyring, the profile is saved and credentials can be entered again at connection time.
 
 Query results show up to 10,000 rows per statement. Table exports stream the full table. The table editor stages changes and applies them in a transaction. Updating or deleting existing rows requires a primary key. JSON import accepts an array of row objects.
+
+## 1.5 MySQL Workbench workflows
+
+- **Backup and restore** exports one MySQL schema to a self-contained SQL file with structure, data, or both. Include stored routines and scheduled events when needed. Restore accepts trusted SQL dumps, including the self-contained export format used by Workbench. It runs the script on the connected server with the chosen schema as the default, so script statements can switch schemas. Use a fresh target schema for a structure-and-data restore. The workflow uses the locally installed `mysql` and `mysqldump` tools and MySQL Server. With TLS hostname verification enabled, use a direct connection for transfers. [Workbench SQL Data Export and Import Wizard](https://dev.mysql.com/doc/workbench/en/wb-admin-export-import-management.html)
+- **Server diagnostics** shows server counters, client connections visible to your account, searchable server variables, and the statement digests with the highest total execution time. Statement timings require access to an enabled Performance Schema. [Workbench administration](https://dev.mysql.com/doc/workbench/en/wb-admin.html)
+
+For everyday development, Keeper Studio covers SQL scripts, data editing and import/export, user and grant management, reverse-engineered diagrams, and schema comparison. Workflows still specific to Workbench include opening `.mwb` projects, visual EER model authoring and synchronization, multi-database migrations, project-folder dumps, and managing the server's service, logs, or option files. [MySQL Workbench manual](https://dev.mysql.com/doc/workbench/en/)
 
 ## 1.4 Developer workflows
 
