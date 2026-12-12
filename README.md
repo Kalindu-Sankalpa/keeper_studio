@@ -4,10 +4,10 @@ Keeper Studio is a Linux desktop database workspace for SQLite, PostgreSQL, MySQ
 
 ## Ubuntu installation
 
-Download or build `dist/keeper-studio_1.5.0_amd64.deb`, then run:
+Download or build `dist/keeper-studio_1.6.0_amd64.deb`, then run:
 
 ```sh
-sudo apt install ./dist/keeper-studio_1.5.0_amd64.deb
+sudo apt install ./dist/keeper-studio_1.6.0_amd64.deb
 ```
 
 Open Keeper Studio from Applications or run `keeper-studio /path/to/database.sqlite`. The installer registers a desktop entry and an AppArmor profile for the Electron sandbox.
@@ -39,6 +39,12 @@ npm run test:integration
 The connection manager accepts URLs and saved profiles. Remote connections can use TLS. PostgreSQL, MySQL/MariaDB, and Redis also support SSH forwarding. Use the SHA256 fingerprint from a trusted copy of the SSH server's host key. Keeper Studio stores credentials with Electron safeStorage when the system keyring is available. On systems without a keyring, the profile is saved and credentials can be entered again at connection time.
 
 Query results show up to 10,000 rows per statement. Table exports stream the full table. The table editor stages changes and applies them in a transaction. Updating or deleting existing rows requires a primary key. JSON import accepts an array of row objects.
+
+## 1.6 SQL workspace layouts
+
+Use **Layout** beside the workspace tabs to switch between a single editor, two editors side by side, two stacked editors, or a four-pane grid. Right-click a query tab and choose **Show in split** to open it alongside another query. Each pane can display an existing query or start a new one, and Run and Save shortcuts follow the focused pane. Opening a table uses the full workspace. Select a query tab to return to the tiled view. The layout and visible queries are saved with the connection workspace.
+
+SQL selections use the active editor theme in light and dark mode. Tab labels stay in place when focus or unsaved changes switch between editors.
 
 ## 1.5 MySQL Workbench workflows
 
