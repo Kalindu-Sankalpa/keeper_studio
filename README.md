@@ -1,13 +1,13 @@
 # Keeper Studio
 
-Keeper Studio is a Linux desktop SQL client for SQLite, PostgreSQL, and MySQL/MariaDB.
+Keeper Studio is a Linux desktop database workspace for SQLite, PostgreSQL, MySQL/MariaDB, MongoDB, and Redis.
 
 ## Ubuntu installation
 
-Download or build `dist/keeper-studio_1.3.0_amd64.deb`, then run:
+Download or build `dist/keeper-studio_1.4.0_amd64.deb`, then run:
 
 ```sh
-sudo apt install ./dist/keeper-studio_1.3.0_amd64.deb
+sudo apt install ./dist/keeper-studio_1.4.0_amd64.deb
 ```
 
 Open Keeper Studio from Applications or run `keeper-studio /path/to/database.sqlite`. The installer registers a desktop entry and an AppArmor profile for the Electron sandbox.
@@ -28,7 +28,7 @@ npm run dist:deb
 
 The Electron smoke test requires an active desktop display. The builder downloads the Electron runtime and Debian packaging tools on the first build.
 
-Run the remote integration suite after building with `KEEPER_TEST_POSTGRES` and `KEEPER_TEST_MYSQL` set to URLs for disposable test databases. The PostgreSQL URL is also used by the loopback SSH test.
+Run the remote integration suite after building with `KEEPER_TEST_POSTGRES`, `KEEPER_TEST_MYSQL`, `KEEPER_TEST_MONGO`, or `KEEPER_TEST_REDIS` set to URLs for disposable test databases. The PostgreSQL URL is also used by the loopback SSH test. The MongoDB and Redis variables also enable their desktop tests.
 
 ```sh
 npm run test:integration
@@ -36,10 +36,16 @@ npm run test:integration
 
 ## Connections and data
 
-The connection manager accepts URLs and saved profiles. Remote connections can use TLS and SSH forwarding. Use the SHA256 fingerprint from a trusted copy of the SSH server's host key. Keeper Studio stores credentials with Electron safeStorage when the system keyring is available. On systems without a keyring, the profile is saved and credentials can be entered again at connection time.
+The connection manager accepts URLs and saved profiles. Remote connections can use TLS. PostgreSQL, MySQL/MariaDB, and Redis also support SSH forwarding. Use the SHA256 fingerprint from a trusted copy of the SSH server's host key. Keeper Studio stores credentials with Electron safeStorage when the system keyring is available. On systems without a keyring, the profile is saved and credentials can be entered again at connection time.
 
 Query results show up to 10,000 rows per statement. Table exports stream the full table. The table editor stages changes and applies them in a transaction. Updating or deleting existing rows requires a primary key. JSON import accepts an array of row objects.
 
+## 1.4 Developer workflows
+
+- **MongoDB** browses databases and collections, filters documents using Extended JSON, accepts sort and projection options, and provides aggregation, estimated plans, and index inspection. Writable connections can insert, edit, and delete documents. Editing checks that the document still matches the version you opened. Connect over a single seed host or a DNS SRV hostname, with optional TLS and authentication. [MongoDB Compass](https://www.mongodb.com/docs/compass/) · [MongoDB Extended JSON](https://www.mongodb.com/docs/drivers/node/v6.x/data-formats/extended-json/)
+- **Redis** incrementally scans keys using patterns, shows TTL and typed values for strings, hashes, lists, sets, sorted sets, and streams, and preserves binary keys in the browser. The console accepts a JSON array of command arguments, for example `["GET", "session:1"]`. Writable connections can change expiration and run the supported data commands. Connect to a standalone endpoint with a database number, optionally using TLS or SSH. [Redis keyspace and expiration](https://redis.io/docs/latest/develop/using-commands/keyspace/)
+- **SQL files** open with **Ctrl+O** from a SQL connection. **Ctrl+S** saves a file-backed tab or opens the saved-query dialog for a regular tab. **Ctrl+Shift+S** opens **Save SQL as**. The editor restores file-backed tabs and detects external file edits before saving. **SQL file** in the editor includes **Reload from disk**.
+- **Explain** shows the selected SQL statement’s estimated plan. **Compare SQL schemas** in Commands compares the available metadata from saved models and captured live schemas of the same engine, with a copyable difference report. **History** searches recent SQL by statement text or connection name. [MySQL Workbench SQL editor](https://dev.mysql.com/doc/workbench/en/wb-sql-editor-query-panel.html) · [DataGrip schema comparison](https://www.jetbrains.com/help/datagrip/schema-comparison-and-migration.html)
 
 ## 1.3 Workbench workflows
 
