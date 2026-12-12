@@ -4,10 +4,10 @@ Keeper Studio is a Linux desktop SQL client for SQLite, PostgreSQL, and MySQL/Ma
 
 ## Ubuntu installation
 
-Download or build `dist/keeper-studio_1.2.0_amd64.deb`, then run:
+Download or build `dist/keeper-studio_1.3.0_amd64.deb`, then run:
 
 ```sh
-sudo apt install ./dist/keeper-studio_1.2.0_amd64.deb
+sudo apt install ./dist/keeper-studio_1.3.0_amd64.deb
 ```
 
 Open Keeper Studio from Applications or run `keeper-studio /path/to/database.sqlite`. The installer registers a desktop entry and an AppArmor profile for the Electron sandbox.
@@ -40,6 +40,14 @@ The connection manager accepts URLs and saved profiles. Remote connections can u
 
 Query results show up to 10,000 rows per statement. Table exports stream the full table. The table editor stages changes and applies them in a transaction. Updating or deleting existing rows requires a primary key. JSON import accepts an array of row objects.
 
+
+## 1.3 Workbench workflows
+
+- **Users and privileges** is available in the MySQL database sidebar. List accounts, inspect grants, create users, change passwords, lock or unlock accounts, and grant or revoke global, database, and table privileges. MySQL 8 and later also support creating, assigning, revoking, and dropping roles. The server authorizes each operation using the active connection. [MySQL Workbench account administration](https://dev.mysql.com/doc/workbench/en/wb-mysql-connections-navigator-management-users-and-privileges.html)
+- **Reverse engineer** selects live tables and views and builds an ER diagram with inspectable columns, indexes, constraints, and triggers. Arrange cards, export PNG, or save a Keeper schema model and reopen it without connecting. **Import MySQL CREATE script** reads supported DDL without executing the file. MySQL and SQLite native definitions can be exported as SQL. PostgreSQL models support metadata inspection and view definitions. [MySQL Workbench reverse engineering](https://dev.mysql.com/doc/workbench/en/wb-reverse-engineering.html)
+- The editor suggests database, table, and column names, including qualified MySQL tables and common table aliases. Press **Ctrl+Space** to summon suggestions manually. Choose **System**, **Light**, or **Dark** in Appearance.
+
+MariaDB account workflows require separate live verification. Keeper Studio’s model format uses `.keeper-model.json`. Workbench `.mwb` files, full graphical schema authoring and synchronization, server performance dashboards, replication administration, and migration wizards remain outside this release.
 
 ## 1.2 interface refresh
 
