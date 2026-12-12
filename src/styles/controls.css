@@ -1,0 +1,252 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  background: var(--surface);
+  color: var(--on-surface);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+input,
+select,
+textarea {
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-field);
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+}
+button {
+  --button-bg: transparent;
+  --button-fg: var(--on-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--button-bg);
+  color: var(--button-fg);
+  border-radius: var(--pill);
+  padding-inline: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast),
+    color var(--motion-fast),
+    border-color var(--motion-fast),
+    border-radius var(--motion-medium) var(--ease-shape),
+    opacity var(--motion-fast);
+}
+button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--button-bg), var(--button-fg) 9%);
+}
+button:active:not(:disabled) {
+  background: color-mix(in srgb, var(--button-bg), var(--button-fg) 15%);
+  border-radius: var(--radius-sm);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button.primary {
+  --button-bg: var(--primary);
+  --button-fg: var(--on-primary);
+  border-color: transparent;
+  font-weight: 750;
+  padding-inline: 16px;
+}
+button.tonal,
+button.selected {
+  --button-bg: var(--secondary-container);
+  --button-fg: var(--on-secondary-container);
+  border-color: transparent;
+}
+button.plain,
+button.icon {
+  border-color: transparent;
+}
+button.icon {
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  flex: none;
+  padding: 0;
+  --button-fg: var(--on-surface-variant);
+}
+button.danger {
+  --button-fg: var(--error);
+}
+.error {
+  color: var(--error);
+}
+:where(button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+input,
+select,
+textarea {
+  min-width: 0;
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast);
+}
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--outline);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--on-surface-variant);
+  opacity: 0.8;
+}
+input[type='checkbox'] {
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--primary);
+}
+input[type='color'] {
+  padding: 4px;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+  font-family: var(--mono);
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  color: var(--on-surface-variant);
+  font-weight: 650;
+}
+label input,
+label select {
+  color: var(--on-surface);
+  font-weight: 450;
+}
+label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 30px;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  font-weight: 775;
+}
+h2 {
+  font-size: 18px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 730;
+}
+small,
+.muted {
+  color: var(--on-surface-variant);
+}
+kbd {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border-radius: 6px;
+  padding: 3px 5px;
+  font: 10px/1.1 var(--mono);
+  white-space: nowrap;
+  opacity: 0.9;
+}
+.symbol {
+  display: inline-block;
+  width: 1em;
+  flex: none;
+  font: 400 var(--icon-size, 19px)/1 'Keeper Symbols';
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+}
+.spacer {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.divider {
+  height: 20px;
+  width: 1px;
+  background: var(--outline-variant);
+  margin-inline: 3px;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--outline);
+}
+.dot.online {
+  background: var(--success);
+}
+
+/* The two stops animate independently as each end of a scrolling surface is reached. */
+@property --scroll-start-edge {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --scroll-end-edge {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+[data-scroll-axis] {
+  --fade-size: 17px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline) transparent;
+  overscroll-behavior: contain;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--scroll-start-edge),
+    #000 calc(100% - var(--scroll-end-edge)),
+    transparent
+  );
+  transition:
+    --scroll-start-edge var(--motion-fast),
+    --scroll-end-edge var(--motion-fast);
+}
+[data-scroll-axis='x'] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--scroll-start-edge),
+    #000 calc(100% - var(--scroll-end-edge)),
+    transparent
+  );
+}
+[data-scroll-axis][data-scroll-start] {
+  --scroll-start-edge: var(--fade-size);
+}
+[data-scroll-axis][data-scroll-end] {
+  --scroll-end-edge: var(--fade-size);
+}

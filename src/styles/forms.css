@@ -1,0 +1,488 @@
+.connection-main {
+  min-width: 0;
+  overflow: auto;
+  padding: clamp(26px, 5vh, 64px) 22px 30px;
+  background: radial-gradient(
+    ellipse at 53% 30%,
+    color-mix(in srgb, var(--secondary-container) 40%, transparent),
+    transparent 70%
+  );
+}
+.setup {
+  max-width: 750px;
+  margin-inline: auto;
+  animation: workspace-enter var(--motion-medium) var(--ease-enter) both;
+}
+.setup-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 21px;
+}
+.setup-heading p {
+  margin-top: 5px;
+  color: var(--on-surface-variant);
+}
+.setup-heading .mark {
+  width: 52px;
+  height: 52px;
+  --icon-size: 27px;
+  border-radius: 17px;
+}
+.setup-heading button {
+  margin-inline-start: auto;
+}
+.engines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 116px), 1fr));
+  gap: 9px;
+  margin-bottom: 13px;
+}
+.engines button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 7px;
+  min-height: 89px;
+  min-width: 0;
+  padding: 10px 12px;
+  text-align: start;
+  background: var(--surface-low);
+  border-radius: var(--radius-md);
+}
+.engines button.chosen {
+  background: var(--secondary-container);
+  border-color: color-mix(in srgb, var(--tertiary) 39%, transparent);
+  color: var(--on-secondary-container);
+}
+.engine-mark,
+.engine-check {
+  display: grid;
+  place-items: center;
+  color: var(--tertiary);
+  background: var(--surface-high);
+  border-radius: var(--radius-sm);
+}
+.engine-mark {
+  width: 32px;
+  height: 30px;
+  --icon-size: 20px;
+}
+.engine-check {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  width: 21px;
+  height: 21px;
+  --icon-size: 15px;
+  border-radius: 50%;
+}
+.chosen .engine-mark {
+  color: var(--on-secondary-container);
+  background: color-mix(in srgb, var(--on-secondary-container) 13%, transparent);
+}
+.chosen .engine-check {
+  color: var(--on-primary);
+  background: var(--primary);
+}
+.setup-card {
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.segments {
+  display: flex;
+  gap: 4px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.segments button {
+  border-color: transparent;
+  min-height: 32px;
+}
+.form-grid {
+  padding: 17px 19px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.span-2 {
+  grid-column: span 2;
+}
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+.input-row input {
+  flex: 1;
+}
+.setup-actions,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+.setup-actions {
+  padding: 12px 18px;
+  border-top: 1px solid var(--outline-variant);
+}
+.group-name {
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  font-weight: 730;
+}
+.profiles .group-name {
+  margin: 12px 13px 5px;
+}
+.empty-profiles {
+  padding: 8px 15px;
+  color: var(--on-surface-variant);
+}
+.profile {
+  display: flex;
+  justify-content: start;
+  width: calc(100% - 16px);
+  margin: 3px 8px;
+  padding: 6px 9px;
+  border-color: transparent;
+  border-radius: 12px;
+}
+.profile span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.structure {
+  overflow: auto;
+  padding: 14px 15px;
+  display: grid;
+  gap: 15px;
+  align-content: start;
+}
+.structure section {
+  overflow: auto;
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+.structure h2 {
+  margin-bottom: 9px;
+}
+.structure table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--surface-grid);
+}
+.structure td,
+.structure th {
+  border: 1px solid var(--outline-variant);
+  padding: 7px;
+  text-align: left;
+}
+.structure th {
+  text-transform: capitalize;
+  background: var(--surface-high);
+  color: var(--on-surface-variant);
+}
+.schema-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 8px;
+}
+.schema-column {
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-sm);
+  margin: 0;
+}
+.schema-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.diagram-canvas {
+  background: var(--surface);
+  overflow: auto;
+  max-height: 420px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-sm);
+}
+.diagram-canvas canvas {
+  display: block;
+}
+
+dialog {
+  max-width: calc(100% - 40px);
+  width: 490px;
+  max-height: calc(100% - 52px);
+  color: var(--on-surface);
+  background: var(--surface-high);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-xl);
+  padding: 0;
+  box-shadow: 0 24px 80px var(--elevation);
+}
+dialog[open] {
+  animation: dialog-enter var(--motion-slow) var(--ease-enter) both;
+}
+dialog.wide {
+  width: 780px;
+}
+dialog::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(3px);
+  animation: backdrop-enter var(--motion-medium) var(--ease-standard) both;
+}
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+}
+.dialog-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 13px 15px 11px 21px;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.dialog-body {
+  display: grid;
+  gap: 12px;
+  padding: 15px 21px 20px;
+}
+.dialog-body pre {
+  margin: 0;
+  background: var(--surface-field);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.command-list {
+  display: grid;
+  gap: 4px;
+  max-height: 320px;
+  overflow: auto;
+  scroll-behavior: smooth;
+}
+.command-list button,
+.shortcut,
+.mapping {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  text-align: start;
+}
+.command-list button {
+  border-radius: var(--radius-sm);
+}
+.command-list button .symbol {
+  color: var(--tertiary);
+  --icon-size: 17px;
+}
+.command-list button span:not(.symbol) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toast {
+  z-index: 3;
+  position: fixed;
+  right: 19px;
+  bottom: 44px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px 7px 13px;
+  max-width: min(530px, 90%);
+  color: var(--on-surface);
+  background: var(--success-container);
+  border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 28px var(--elevation);
+}
+.toast > .symbol {
+  color: var(--success);
+}
+.toast.error {
+  background: var(--error-container);
+  border-color: color-mix(in srgb, var(--error) 30%, transparent);
+}
+.toast.error > .symbol {
+  color: var(--error);
+}
+.notification-enter-active,
+.notification-leave-active {
+  transition:
+    opacity var(--motion-fast),
+    transform var(--motion-medium) var(--ease-enter);
+}
+.notification-enter-from,
+.notification-leave-to {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+.admin-dialog.wide {
+  width: 930px;
+}
+.admin-layout {
+  grid-template-columns: 210px minmax(0, 1fr);
+}
+.account-list,
+.account-detail,
+.account-form {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+}
+.account-list {
+  border-inline-end: 1px solid var(--outline-variant);
+  padding-inline-end: 11px;
+}
+.account-picker,
+.account-grants,
+.privilege-options {
+  max-height: 265px;
+  overflow: auto;
+}
+.account-picker {
+  display: grid;
+  gap: 3px;
+}
+.account-item {
+  width: 100%;
+  justify-content: start;
+  text-align: left;
+  border-radius: 12px;
+}
+.account-item span:not(.symbol) {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.account-item span > small {
+  display: block;
+}
+.account-item .symbol {
+  color: var(--tertiary);
+}
+.account-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.account-detail h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.account-grants {
+  display: grid;
+  gap: 6px;
+}
+.account-grants pre {
+  font: 12px/1.5 var(--mono);
+}
+.account-status {
+  color: var(--success);
+}
+.privilege-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 6px;
+  background: var(--surface-field);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+
+.theme-options button {
+  justify-content: start;
+  border-radius: var(--radius-sm);
+}
+.theme-options button span:not(.symbol) {
+  flex: 1;
+  text-align: left;
+}
+
+.model-dialog.wide {
+  width: 1040px;
+}
+.reverse-objects {
+  display: grid;
+  gap: 4px;
+  max-height: 325px;
+  overflow: auto;
+}
+.reverse-objects label {
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-container);
+}
+.reverse-objects label span:not(.symbol) {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.reverse-objects .symbol {
+  color: var(--tertiary);
+}
+.movable-diagram {
+  cursor: grab;
+  touch-action: none;
+}
+.movable-diagram:active {
+  cursor: grabbing;
+}
+.model-inspector {
+  display: grid;
+  gap: 6px;
+}
+.model-inspector details {
+  overflow: auto;
+}
+.model-inspector table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.model-inspector td,
+.model-inspector th {
+  padding: 6px;
+  text-align: start;
+  border: 1px solid var(--outline-variant);
+}
+
+.model-toolbar input[placeholder] {
+  width: 140px;
+}
+.model-toolbar label {
+  flex-direction: row;
+  align-items: center;
+}
+.model-toolbar input[type='range'] {
+  width: 93px;
+  padding: 0;
+}
+.model-toolbar button {
+  padding-inline: 9px;
+}
+.diagram-canvas canvas {
+  margin-inline: auto;
+}

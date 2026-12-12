@@ -1,0 +1,6 @@
+Keeper Symbols is a subset of Material Symbols Rounded by Google.
+The subset fixes the font axes, remaps selected icon glyphs to private-use
+codepoints and renames the bundled font. The Apache 2.0 license is included.
+
+DM Sans is distributed under the SIL Open Font License. The included Latin and
+Latin Extended font files are from Fontsource.

@@ -1,0 +1,56 @@
+appId: com.custom.keeperstudio
+productName: Keeper Studio
+executableName: keeper-studio
+npmRebuild: false
+asar: true
+asarUnpack:
+  - '**/*.node'
+directories:
+  buildResources: build
+  output: dist
+files:
+  - dist-electron/**/*
+  - dist-renderer/**/*
+  - package.json
+extraResources:
+  - from: build/licenses
+    to: licenses
+  - from: README.md
+    to: README.md
+  - from: build/linux/apparmor-profile
+    to: apparmor-profile
+  - from: build/mime-types.xml
+    to: mime-types.xml
+linux:
+  syncDesktopName: true
+  target:
+    - target: deb
+      arch: [x64]
+  category: Development;Database;
+  icon: build/icons
+  mimeTypes:
+    - application/vnd.sqlite3
+    - application/x-sqlite3
+    - application/x-keeper-sqlite
+  desktop:
+    entry:
+      Comment: Database workspace for SQL, MongoDB, and Redis
+      StartupWMClass: keeper-studio
+deb:
+  artifactName: keeper-studio_${version}_amd64.${ext}
+  packageCategory: devel
+  priority: optional
+  afterInstall: build/linux/postinst.sh
+  afterRemove: build/linux/postrm.sh
+  depends:
+    - libgtk-3-0t64
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0t64
+    - libuuid1
+    - libsecret-1-0
+    - libgbm1
+    - libasound2t64

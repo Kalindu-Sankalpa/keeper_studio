@@ -1,0 +1,83 @@
+@media (max-width: 1020px) {
+  .workspace {
+    --sidebar-width: 212px;
+    column-gap: 9px;
+  }
+  .titlebar {
+    gap: 6px;
+  }
+  .table-heading {
+    padding-inline: 10px;
+    gap: 7px;
+  }
+  .table-title h1 {
+    max-width: 160px;
+    font-size: 22px;
+  }
+  .table-actions {
+    gap: 4px;
+  }
+  .table-actions button {
+    padding-inline: 9px;
+  }
+  .filter-rule {
+    flex-basis: 210px;
+  }
+  .filter-rule select {
+    flex-basis: 112px;
+  }
+  .filter-rule .filter-operator {
+    flex-basis: 70px;
+  }
+  .header-space {
+    flex-grow: 0.4;
+  }
+}
+@media (max-width: 900px) {
+  .workspace {
+    --sidebar-width: 194px;
+    padding-inline: 10px;
+  }
+  .connection-layout {
+    grid-template-columns: 190px minmax(0, 1fr);
+    padding-inline: 10px;
+  }
+  .titlebar {
+    padding-inline: 12px;
+  }
+  .command-trigger {
+    width: 170px;
+  }
+  .side-rail button {
+    font-size: 9.5px;
+  }
+  .connection-pill {
+    max-width: 120px;
+  }
+  .table-heading {
+    min-height: 65px;
+  }
+  .table-actions {
+    margin-inline-start: auto;
+  }
+  .table-title h1 {
+    max-width: 128px;
+  }
+  .object-mark {
+    width: 36px;
+    height: 36px;
+    --icon-size: 20px;
+  }
+  .table-workspace:not(.table-tiled) .segmented button .symbol {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+}
