@@ -4,10 +4,10 @@ Keeper Studio is a Linux desktop SQL client for SQLite, PostgreSQL, and MySQL/Ma
 
 ## Ubuntu installation
 
-Download or build `dist/keeper-studio_1.0.0_amd64.deb`, then run:
+Download or build `dist/keeper-studio_1.1.0_amd64.deb`, then run:
 
 ```sh
-sudo apt install ./dist/keeper-studio_1.0.0_amd64.deb
+sudo apt install ./dist/keeper-studio_1.1.0_amd64.deb
 ```
 
 Open Keeper Studio from Applications or run `keeper-studio /path/to/database.sqlite`. The installer registers a desktop entry and an AppArmor profile for the Electron sandbox.
@@ -39,3 +39,21 @@ npm run test:integration
 The connection manager accepts URLs and saved profiles. Remote connections can use TLS and SSH forwarding. Use the SHA256 fingerprint from a trusted copy of the SSH server's host key. Keeper Studio stores credentials with Electron safeStorage when the system keyring is available. On systems without a keyring, the profile is saved and credentials can be entered again at connection time.
 
 Query results show up to 10,000 rows per statement. Table exports stream the full table. The table editor stages changes and applies them in a transaction. Updating or deleting existing rows requires a primary key. JSON import accepts an array of row objects.
+
+
+## 1.1 compatibility audit
+
+Keeper Studio was compared with the documented desktop workflows and edition matrix for Beekeeper Studio. The upstream edition matrix and feature pages describe the full comparison baseline. [Feature comparison](https://docs.beekeeperstudio.io/includes/feature_comparison/) · [Feature list](https://www.beekeeperstudio.io/features)
+
+| Area | Keeper Studio 1.1 | Remaining differences |
+| --- | --- | --- |
+| Connections | SQLite, PostgreSQL, MySQL/MariaDB driver, TLS, SSH, read-only sessions, URL import and connection folders. SQLite attached databases are listed and inspected independently. | Other upstream engines and provider-specific credential flows such as AWS IAM, Azure SSO, Kerberos and CockroachDB JWT. MariaDB needs a separate live-server verification run. |
+| Query editor | Schema autocomplete, syntax highlighting, find and replace, formatting, parameter prompts, multiple result sets, query cancellation, transaction ownership by tab, sortable results, clipboard formats and streaming a query directly to a file. | Upstream Query Magics, alternate keymaps, Zen mode, direct editing of arbitrary query results and SQL-file integration. |
+| Workspaces | Query and table tabs restore when the same connection is reopened. Saved queries support folders, search and pinning. | Multiple windows, cloud workspaces, collaboration, and folder reordering. |
+| Data | Compound filters, raw WHERE, pagination, staged transactional changes, conflict detection, row JSON, CSV/JSON import, and CSV/JSON/NDJSON/SQL/Markdown export. | Multi-table export as one job, clickable foreign-key navigation from cells, spreadsheet paste, and richer column editors. |
+| Schema | Table and view creation, table renaming, column add/rename/drop, index create/drop, foreign-key create/drop for PostgreSQL/MySQL, trigger SQL templates and removal, and a filterable relationship diagram with PNG export. | A full ALTER designer, SQLite table rebuilds for changing foreign keys, advanced index options, routine editing and PostgreSQL partition management. |
+| Utilities | Native SQLite backup and restore to a new file. | Native PostgreSQL and MySQL backup tools, the upstream plugin system, and AI integration. |
+
+The audit found and fixed cases where duplicate result labels discarded values, staged updates could overwrite newer data, secondary tabs could execute inside an open transaction, a full final page offered an empty next page, or an export could overwrite an attached SQLite database. JSON import handles nested SQLite values, and MySQL script execution recognizes client delimiters.
+
+The installer can be inspected and tested after extraction. A real `apt install`, the live AppArmor installation hook, and launch from Ubuntu’s Applications menu require administrator access and are separate verification steps.
