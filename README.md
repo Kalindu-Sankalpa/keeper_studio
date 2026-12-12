@@ -4,10 +4,10 @@ Keeper Studio is a Linux desktop SQL client for SQLite, PostgreSQL, and MySQL/Ma
 
 ## Ubuntu installation
 
-Download or build `dist/keeper-studio_1.1.0_amd64.deb`, then run:
+Download or build `dist/keeper-studio_1.2.0_amd64.deb`, then run:
 
 ```sh
-sudo apt install ./dist/keeper-studio_1.1.0_amd64.deb
+sudo apt install ./dist/keeper-studio_1.2.0_amd64.deb
 ```
 
 Open Keeper Studio from Applications or run `keeper-studio /path/to/database.sqlite`. The installer registers a desktop entry and an AppArmor profile for the Electron sandbox.
@@ -40,6 +40,10 @@ The connection manager accepts URLs and saved profiles. Remote connections can u
 
 Query results show up to 10,000 rows per statement. Table exports stream the full table. The table editor stages changes and applies them in a transaction. Updating or deleting existing rows requires a primary key. JSON import accepts an array of row objects.
 
+
+## 1.2 interface refresh
+
+The workspace and connection manager use Material 3–inspired tonal surfaces, rounded controls and icons, and light and dark palettes. Scroll edges fade when more content is available, and the interface respects the system's reduced-motion setting. DM Sans and the Material Symbols subset are bundled locally for offline use.
 
 ## 1.1 compatibility audit
 
